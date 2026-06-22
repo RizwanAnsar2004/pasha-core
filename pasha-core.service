@@ -1,0 +1,35 @@
+[Unit]
+Description=Pasha-Core ASP.NET Core Web API
+After=network.target postgresql.service redis.service
+Wants=postgresql.service redis.service
+
+[Service]
+# Adjust this to wherever you `dotnet publish` the app
+WorkingDirectory=/var/dotnet/pasha-core
+ExecStart=/usr/bin/dotnet /var/dotnet/pasha-core/Pasha-Core.dll
+
+Restart=always
+# Restart service after 10 seconds if the dotnet service crashes
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=pasha-core
+
+# Run as a dedicated, unprivileged user (create with: sudo useradd -r -s /usr/sbin/nologin pasha)
+User=pasha
+Group=pasha
+
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://0.0.0.0:5047
+Environment=DOTNET_NOLOGO=true
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=true
+# Connection strings / secrets are best provided via an environment file:
+# EnvironmentFile=/etc/pasha-core/pasha-core.env
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

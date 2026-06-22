@@ -1,0 +1,6 @@
+@Pasha_Core_HostAddress = http://localhost:5047
+
+GET {{Pasha_Core_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

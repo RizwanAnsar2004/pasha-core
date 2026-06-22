@@ -1,0 +1,27 @@
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Pp]ublish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# User-specific / secrets
+appsettings.json
+appsettings.*.local.json
+*.env
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
